@@ -1,0 +1,28 @@
+name: Reusable CI/CD
+
+on:
+  workflow_call:
+    inputs:
+      image-tag:
+        required: true
+        type: string
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r app/requirements.txt
+      - name: Run tests
+        run: |
+          pytest tests/
+      - name: Build Docker image
+        run: |
+          docker build -t myapp:${{ inputs.image-tag }} .

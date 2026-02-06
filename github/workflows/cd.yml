@@ -1,0 +1,11 @@
+name: CD
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  cd:
+    uses: ./.github/workflows/reusable.yml
+    with:
+      image-tag: latest
